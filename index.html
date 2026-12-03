@@ -38,7 +38,7 @@ a{color:inherit}
 .nav{gap:.35rem}
 .nav a{padding:.56rem .8rem;border-radius:.7rem;color:#f5edff;text-decoration:none;font-weight:750;transition:background-color 150ms ease,color 150ms ease}
 .nav-share{display:inline-flex;align-items:center;gap:.45rem;margin-left:.25rem;padding:.62rem .95rem;border:0;border-radius:999px;color:var(--ink);background:var(--lime);font:inherit;font-weight:850;cursor:pointer;box-shadow:0 3px 0 #96b827;transition:transform 150ms var(--ease-out),filter 150ms ease}
-.nav-share span{font-size:1.15rem;line-height:1}
+.nav-share svg{width:1rem;height:1rem;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(340px,.85fr);gap:clamp(1rem,2.4vw,2rem);align-items:stretch;padding:clamp(2rem,5vw,4.2rem) 0 2.6rem}
 .hero-copy,.case{position:relative;overflow:hidden;border:2px solid var(--ink);border-radius:1.8rem;box-shadow:7px 7px 0 var(--ink)}
 .hero-copy{isolation:isolate;padding:clamp(1.45rem,3.8vw,3.2rem);color:#fff;background:linear-gradient(130deg,#612fe0 0%,#8d36e6 50%,#e84b96 100%)}
@@ -53,7 +53,7 @@ h1 span{display:block;margin-top:.7rem;color:var(--lime);font-size:clamp(1.35rem
 .hero-description{max-width:58ch;color:#f7eaff}
 .hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.9rem;margin:.9rem 0 1.4rem}
 .cta{display:inline-flex;align-items:center;gap:.55rem;padding:.78rem 1.05rem;border-radius:.75rem;color:var(--ink);background:var(--lime);text-decoration:none;font-weight:900;box-shadow:0 4px 0 #94b526;transition:transform 150ms var(--ease-out),filter 150ms ease}
-.cta span{font-size:1.3rem;line-height:1}
+.cta svg{width:1.15rem;height:1.15rem;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .hero-teacher{color:#f5eaff;font-size:.93rem;font-weight:700}
 .hero-stats{display:flex;flex-wrap:wrap;gap:.55rem}
 .hero-stats span{display:flex;align-items:baseline;gap:.38rem;padding:.5rem .72rem;border:1px solid #fff6;border-radius:.75rem;background:#25124348}
@@ -201,13 +201,13 @@ footer{margin-top:2rem;padding:1rem 0;border-top:4px solid var(--lime);color:#ff
  .card:hover,.nav-share:hover,.cta:hover,.nav-share:active,.cta:active,.search-quick button:active{transform:none}
 }</style></head>
 <body id="inicio"><a class="skip" href="#principal">Saltar al contenido</a>
-<header class="bar"><div class="wrap"><a class="brand" href="#inicio"><span aria-hidden="true">DI</span>Aula SMR</a><nav class="nav" aria-label="Navegación principal"><a href="#unidades">Unidades</a><a href="#buscador">Buscar</a><a href="#proyecto">Proyecto</a><button class="nav-share" id="share-page" type="button"><span aria-hidden="true">↗</span> Compartir</button></nav></div></header><div id="share-status" class="sr-only" role="status" aria-live="polite"></div>
+<header class="bar"><div class="wrap"><a class="brand" href="#inicio"><span aria-hidden="true">DI</span>Aula SMR</a><nav class="nav" aria-label="Navegación principal"><a href="#unidades">Unidades</a><a href="#buscador">Buscar</a><a href="#proyecto">Proyecto</a><button class="nav-share" id="share-page" type="button"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14 3h7v7M21 3 10 14"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg> Compartir</button></nav></div></header><div id="share-status" class="sr-only" role="status" aria-live="polite"></div>
 <main class="wrap" id="principal"><section class="hero" aria-labelledby="titulo"><div class="hero-copy">
 <p class="eyebrow">2.º SMR · MÓDULO 1664 · CURSO 2026–2027</p>
 <h1 id="titulo">Digitalización<span>Aplicada a los sectores productivos</span></h1>
 <p class="hero-tagline">Un taller real. Treinta sesiones. Una idea para llevar a la práctica.</p>
 <p class="hero-description">Descubre cómo un taller informático puede mejorar su servicio, organizar sus datos y prolongar la vida útil de los equipos.</p>
-<div class="hero-actions"><a class="cta" href="#unidades">Explorar las unidades <span aria-hidden="true">↘</span></a><span class="hero-teacher">Prof. Jaime Pérez Egas</span></div>
+<div class="hero-actions"><a class="cta" href="#unidades">Explorar las unidades <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a><span class="hero-teacher">Prof. Jaime Pérez Egas</span></div>
 <div class="hero-stats" aria-label="El curso en cifras"><span><strong>05</strong><small>unidades</small></span><span><strong>30</strong><small>sesiones</small></span><span><strong>01</strong><small>reto final</small></span></div>
 </div><section class="case" aria-labelledby="ruta"><p class="case-kicker">La misión</p><h2 id="ruta">Del taller al plan digital</h2><ol><li>1. Reparar y reutilizar</li><li>2. Conectar procesos</li><li>3. Usar la nube</li><li>4. Elegir tecnologías</li><li>5. Diseñar la transformación del taller</li></ol></section></section>
 <section id="unidades" aria-labelledby="titulo-unidades"><p class="section-kicker">01 · EL MAPA</p><h2 id="titulo-unidades">Cinco unidades. Un reto real.</h2><p>30 sesiones de una hora con contenidos y actividades aplicados a un taller informático.</p><div class="cards"><a class="card tone1" href="#ut1"><small>UT1 · 5 h</small><strong>Economía lineal y economía circular</strong><span>Comparar ambos modelos, sus etapas y sus efectos ambientales mediante ejemplos del sector informático.</span><b>Sesiones 1–5 →</b></a><a class="card tone2" href="#ut2"><small>UT2 · 5 h</small><strong>Cuarta Revolución Industrial</strong><span>Explicar la conexión entre procesos físicos y digitales y valorar las mejoras para empresas y clientes.</span><b>Sesiones 6–10 →</b></a><a class="card tone3" href="#ut3"><small>UT3 · 5 h</small><strong>Cloud y procesamiento distribuido</strong><span>Reconocer servicios de nube y situar el procesamiento en cloud, edge, fog y mist según la necesidad.</span><b>Sesiones 11–15 →</b></a><a class="card tone4" href="#ut4"><small>UT4 · 7 h</small><strong>Tecnologías habilitadoras y mejora de procesos</strong><span>Comparar servicios clásicos y digitalizados y justificar cómo las tecnologías mejoran el conjunto de la empresa.</span><b>Sesiones 16–22 →</b></a><a class="card tone5" href="#ut5"><small>UT5 · 8 h</small><strong>Plan de transformación de una empresa informática</strong><span>Diseñar una transformación viable de un taller informático, relacionando tecnología, organización, personas y circularidad.</span><b>Sesiones 23–30 →</b></a></div></section>
