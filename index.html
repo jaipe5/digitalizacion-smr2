@@ -140,6 +140,13 @@ footer { color: var(--muted); margin-top: 2rem }
   .nav a, .card, .side a, input, .session summary { transition-duration: .01ms }
 }
 
+.search-quick{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem;margin:.65rem 0 .35rem}
+.search-quick-label{margin-right:.15rem;color:var(--muted);font-size:.84rem;font-weight:700}
+.search-quick button{padding:.44rem .72rem;border:1px solid var(--line);border-radius:999px;background:#fff;color:#34435f;font:inherit;font-size:.83rem;font-weight:650;cursor:pointer;transition:transform 150ms var(--ease-out),background-color 150ms ease,border-color 150ms ease,color 150ms ease}
+.search-quick button[aria-pressed="true"]{border-color:#afa2f4;background:#f0edff;color:#4b37b7}
+@media (hover:hover) and (pointer:fine){.search-quick button:hover{border-color:#9685ec;background:#f6f4ff;color:#4733b1}}
+.search-quick button:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){.search-quick button{transition-duration:.01ms}}
 </style></head>
 <body id="inicio"><a class="skip" href="#principal">Saltar al contenido</a>
 <header class="bar"><div class="wrap"><a class="brand" href="#inicio"><span aria-hidden="true">DI</span>Aula SMR</a><nav class="nav" aria-label="Navegación principal"><a href="#unidades">Unidades</a><a href="#buscador">Buscar</a><a href="#proyecto">Proyecto</a></nav></div></header>
@@ -151,7 +158,15 @@ footer { color: var(--muted); margin-top: 2rem }
 </div><section class="case" aria-labelledby="ruta"><h2 id="ruta">Del taller al plan digital</h2><ol><li>1. Reparar y reutilizar</li><li>2. Conectar procesos</li><li>3. Usar la nube</li><li>4. Elegir tecnologías</li><li>5. Diseñar la transformación del taller</li></ol></section></section>
 <section id="unidades" aria-labelledby="titulo-unidades"><h2 id="titulo-unidades">Unidades del módulo</h2><p>30 sesiones de una hora con contenidos y actividades aplicados a un taller informático.</p><div class="cards"><a class="card tone1" href="#ut1"><small>UT1 · 5 h</small><strong>Economía lineal y economía circular</strong><span>Comparar ambos modelos, sus etapas y sus efectos ambientales mediante ejemplos del sector informático.</span><b>Sesiones 1–5 →</b></a><a class="card tone2" href="#ut2"><small>UT2 · 5 h</small><strong>Cuarta Revolución Industrial</strong><span>Explicar la conexión entre procesos físicos y digitales y valorar las mejoras para empresas y clientes.</span><b>Sesiones 6–10 →</b></a><a class="card tone3" href="#ut3"><small>UT3 · 5 h</small><strong>Cloud y procesamiento distribuido</strong><span>Reconocer servicios de nube y situar el procesamiento en cloud, edge, fog y mist según la necesidad.</span><b>Sesiones 11–15 →</b></a><a class="card tone4" href="#ut4"><small>UT4 · 7 h</small><strong>Tecnologías habilitadoras y mejora de procesos</strong><span>Comparar servicios clásicos y digitalizados y justificar cómo las tecnologías mejoran el conjunto de la empresa.</span><b>Sesiones 16–22 →</b></a><a class="card tone5" href="#ut5"><small>UT5 · 8 h</small><strong>Plan de transformación de una empresa informática</strong><span>Diseñar una transformación viable de un taller informático, relacionando tecnología, organización, personas y circularidad.</span><b>Sesiones 23–30 →</b></a></div></section>
 <div class="layout"><nav class="side" aria-label="Índice del temario"><strong>Ir a una unidad</strong><a href="#ut1">UT1 · Economía circular</a><a href="#ut2">UT2 · Industria 4.0</a><a href="#ut3">UT3 · Nube</a><a href="#ut4">UT4 · Tecnologías</a><a href="#ut5">UT5 · Transformación</a></nav>
-<div><div id="buscador"><label for="query">Buscar una sesión</label><input type="search" id="query" placeholder="Prueba «nube», «reparación» o «3c»"><p id="results" class="count" role="status">30 sesiones</p></div>
+<div><div id="buscador"><label for="query">Buscar una sesión</label><input type="search" id="query" placeholder="Prueba «nube», «reparación» o «3c»"><div class="search-quick" role="group" aria-label="Filtrar sesiones por tema">
+<span class="search-quick-label">Acceso rápido:</span>
+<button type="button" data-search="circular" aria-pressed="false">Circularidad</button>
+<button type="button" data-search="industrial" aria-pressed="false">Industria 4.0</button>
+<button type="button" data-search="cloud" aria-pressed="false">Cloud</button>
+<button type="button" data-search="inteligencia artificial" aria-pressed="false">Inteligencia artificial</button>
+<button type="button" data-search="transformación" aria-pressed="false">Transformación</button>
+<button type="button" data-search="" aria-pressed="true">Ver todas</button>
+</div><p id="results" class="count" role="status">30 sesiones</p></div>
 <section id="ut1" class="unit tone1" aria-labelledby="titulo-1">
 <header><small>UT1 · RA1</small><h2 id="titulo-1">Economía lineal y economía circular</h2><p>Comparar ambos modelos, sus etapas y sus efectos ambientales mediante ejemplos del sector informático.</p><b>1.ª evaluación propuesta · 5 horas · Sesiones 1–5</b></header>
 <details class="session" id="sesion-1"><summary>
@@ -282,7 +297,26 @@ function revealLinkedSection() {
   target.scrollIntoView();
 }
 
-query.addEventListener('input', filterSessions);
+const quickSearchButtons = Array.from(document.querySelectorAll('.search-quick [data-search]'));
+function syncQuickSearch() {
+  const activeQuery = normalize(query.value.trim());
+  for (const button of quickSearchButtons) {
+    button.setAttribute('aria-pressed', String(activeQuery === normalize(button.dataset.search)));
+  }
+}
+function applyQuickSearch(button) {
+  query.value = button.dataset.search;
+  filterSessions();
+  syncQuickSearch();
+  query.focus();
+}
+for (const button of quickSearchButtons) {
+  button.addEventListener('click', () => applyQuickSearch(button));
+}
+query.addEventListener('input', () => {
+  filterSessions();
+  syncQuickSearch();
+});
 window.addEventListener('hashchange', revealLinkedSection);
 revealLinkedSection();
 </script>
