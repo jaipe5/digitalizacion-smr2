@@ -12,6 +12,134 @@
 .resource-content > p:first-child { font-weight: 650 }
 .resource-table { overflow-x: auto }
 .model p { padding: 0 .75rem }
+
+/* Acabado visual y microinteracciones */
+:root {
+  --ink: #17233c;
+  --muted: #52617b;
+  --violet: #5b43d6;
+  --line: #dce2ed;
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+}
+html { scroll-behavior: smooth; scroll-padding-top: 6rem }
+body {
+  background:
+    radial-gradient(ellipse at 8% 2%, #dff4ff 0, transparent 34rem),
+    radial-gradient(ellipse at 94% 24%, #f1e7ff 0, transparent 34rem),
+    #f7f8fc;
+}
+.bar {
+  background: rgb(255 255 255 / 90%);
+  border-bottom: 1px solid #e4e6f0;
+  box-shadow: 0 5px 22px rgb(23 35 60 / 6%);
+  backdrop-filter: blur(14px);
+}
+.brand { letter-spacing: -.035em }
+.brand span {
+  box-shadow: 0 3px 0 #a7dc87;
+  border-radius: .55rem;
+}
+.nav a {
+  padding: .48rem .7rem;
+  border-radius: .65rem;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+.hero { gap: clamp(1.1rem, 3vw, 2rem) }
+.hero > div:first-child {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100%;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid #31436b;
+  border-radius: 1.5rem;
+  color: #fff;
+  background:
+    radial-gradient(circle at 90% 8%, rgb(143 121 255 / 40%), transparent 14rem),
+    linear-gradient(135deg, #172440, #27295a 68%, #3b2b75);
+  box-shadow: 0 22px 55px rgb(35 37 83 / 20%);
+}
+.hero > div:first-child::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 15rem;
+  aspect-ratio: 1;
+  right: -7rem;
+  bottom: -9rem;
+  border: 1px solid rgb(255 255 255 / 15%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2rem rgb(255 255 255 / 3%), 0 0 0 4rem rgb(255 255 255 / 2%);
+}
+.hero .eyebrow { color: #b7f0d7 }
+.hero h1 { font-size: clamp(2.4rem, 5vw, 4.65rem) }
+.hero h1 span { color: #c9c0ff }
+.hero > div:first-child > p:not(.eyebrow) { max-width: 55ch; color: #e3e9f8 }
+.hero > div:first-child > span { color: #c8d0e7; font-size: .92rem }
+.hero .cta {
+  color: #211a4d;
+  background: #d7d0ff;
+  box-shadow: 0 3px 0 #8e7ce8;
+}
+.case {
+  padding: clamp(1.2rem, 3vw, 1.8rem);
+  border-radius: 1.35rem;
+  box-shadow: 0 18px 45px rgb(35 37 83 / 8%);
+}
+.case li { min-height: 3.2rem; display: flex; align-items: center }
+#unidades { padding-top: 1rem }
+#unidades > p { color: var(--muted) }
+.cards { gap: .9rem }
+.card {
+  min-height: 15rem;
+  border-radius: 1.1rem;
+  box-shadow: 0 8px 22px rgb(37 51 87 / 7%);
+  transition: transform 190ms var(--ease-out), box-shadow 190ms ease, border-color 160ms ease;
+}
+.card strong { line-height: 1.3 }
+.side { box-shadow: 0 8px 22px rgb(37 51 87 / 6%) }
+.side a {
+  margin: .12rem -.35rem;
+  padding: .48rem .55rem;
+  border-radius: .55rem;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+input {
+  border-color: #c5cede;
+  background: #fff;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+input:focus-visible { outline: none; border-color: var(--violet); box-shadow: 0 0 0 4px rgb(91 67 214 / 14%) }
+.unit {
+  border-radius: 1.15rem;
+  box-shadow: 0 10px 28px rgb(37 51 87 / 6%);
+}
+.unit > header { padding: 1.35rem 1.5rem; border-left-width: 6px }
+.session summary {
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.session summary:active { background: color-mix(in srgb, var(--tint) 75%, white) }
+.number { font-variant-numeric: tabular-nums; font-weight: 800 }
+.project { border-radius: 1.2rem; box-shadow: 0 10px 28px rgb(37 51 87 / 6%) }
+th { font-weight: 750 }
+footer { color: var(--muted); margin-top: 2rem }
+@media (hover: hover) and (pointer: fine) {
+  .nav a:hover, .side a:hover { background: #f0edff; color: #4733b1; text-decoration: none }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 16px 30px rgb(37 51 87 / 12%) }
+  .cta:hover { transform: translateY(-1px); filter: brightness(1.04) }
+}
+.card:active, .cta:active { transform: scale(.985) }
+@media (max-width: 700px) {
+  .hero > div:first-child { padding: 1.5rem }
+  .card { min-height: 12.5rem }
+  .side { border-radius: .85rem }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto }
+  .card:hover, .cta:hover, .card:active, .cta:active { transform: none }
+  .nav a, .card, .side a, input, .session summary { transition-duration: .01ms }
+}
+
 </style></head>
 <body id="inicio"><a class="skip" href="#principal">Saltar al contenido</a>
 <header class="bar"><div class="wrap"><a class="brand" href="#inicio"><span aria-hidden="true">DI</span>Aula SMR</a><nav class="nav" aria-label="Navegación principal"><a href="#unidades">Unidades</a><a href="#buscador">Buscar</a><a href="#proyecto">Proyecto</a></nav></div></header>
